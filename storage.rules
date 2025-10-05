@@ -1,0 +1,35 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == 'nexusplatform01@gmail.com';
+    }
+    
+    // Movie posters (if you decide to upload files instead of using URLs)
+    match /movies/{allPaths=**} {
+      allow read: if true; // Anyone can view movie posters
+      allow write: if isAdmin(); // Only admin can upload
+    }
+    
+    // Live TV logos (if you decide to upload files instead of using URLs)
+    match /liveTV/{allPaths=**} {
+      allow read: if true; // Anyone can view TV logos
+      allow write: if isAdmin(); // Only admin can upload
+    }
+    
+    // Hero slide images (if you decide to upload files instead of using URLs)
+    match /heroSlides/{allPaths=**} {
+      allow read: if true; // Anyone can view hero slides
+      allow write: if isAdmin(); // Only admin can upload
+    }
+    
+    // User profile pictures (if you add this feature later)
+    match /users/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

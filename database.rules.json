@@ -1,0 +1,55 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "movies": {
+      ".read": true,
+      "$movieId": {
+        ".write": "auth != null && auth.token.email == 'nexusplatform01@gmail.com'"
+      }
+    },
+
+    "episodes": {
+      ".read": true,
+      "$episodeId": {
+        ".write": "auth != null && auth.token.email == 'nexusplatform01@gmail.com'"
+      }
+    },
+
+    "liveTV": {
+      ".read": true,
+      "$channelId": {
+        ".write": "auth != null && auth.token.email == 'nexusplatform01@gmail.com'"
+      }
+    },
+
+    "heroSlides": {
+      ".read": true,
+      "$slideId": {
+        ".write": "auth != null && auth.token.email == 'nexusplatform01@gmail.com'"
+      }
+    },
+
+    "payments": {
+      "$paymentId": {
+        ".read": "auth != null && (data.child('userId').val() == auth.uid || auth.token.email == 'nexusplatform01@gmail.com')",
+        ".write": "auth != null"
+      }
+    },
+
+    "subscriptions": {
+      "$subscriptionId": {
+        ".read": "auth != null && (data.child('userId').val() == auth.uid || auth.token.email == 'nexusplatform01@gmail.com')",
+        ".write": "auth != null && auth.token.email == 'nexusplatform01@gmail.com'"
+      }
+    },
+
+    "users": {
+      "$userId": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $userId"
+      }
+    }
+  }
+}
